@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>يقين</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='.9em' font-size='9'%3E✨%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b2340;--ink:#25265a;--ac:#6b5ce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:#fff;font-family:Tajawal,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.k{font-family:'Reem Kufi',Tajawal,sans-serif}
+#home{padding:22px 16px 40px;text-align:center}
+#home h1{font-size:54px;margin:4px 0 0}#home .d{opacity:.8;font-size:14px}
+.or{color:#f3c6e8;letter-spacing:6px;margin:10px 0}.q{color:#d9deff;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:auto}
+.card{border:0;border-radius:18px;padding:16px 6px;background:#e4e6ff;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px}
+.card i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px}
+.card b{font-family:'Reem Kufi';font-size:15px}.card small{font-size:11px;opacity:.65}
+.card.dk{background:#2b3499;color:#fff;border:1px solid #e9d36a}
+#view{display:none}
+#tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#141a33;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;border-bottom:1px solid #334}
+#tb button,#tb input[type=color]{border:1px solid #7ad;background:none;color:#fff;border-radius:20px;padding:6px 11px;font:inherit;font-size:13px}
+#tb button.on{background:#7ad;color:#112}#tb input[type=color]{padding:0;width:32px;height:32px;border-radius:50%}
+#tb input[type=range]{width:70px}
+#pg{position:relative;margin:12px auto;max-width:760px;width:calc(100% - 20px);background:var(--pgb,#e9ecff);color:var(--ink);border-radius:16px;padding:16px 14px 30px;min-height:70vh}
+#pg.dark{--pgb:#2330a8;color:#fff}
+#pg.dark input.t,#pg.dark textarea{color:#fff}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hd .ic{width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-size:22px}
+.hd h2{margin:0;font-size:26px}.hd small{opacity:.7}
+.hd .sp{flex:1}
+.pill{border:0;background:var(--c);color:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:13px}
+.dark .pill{color:#222}
+.nav{display:flex;gap:4px}.nav .pill{background:none;border:1px solid var(--c);color:var(--c);padding:6px 10px}
+hr{border:0;border-top:1px solid var(--c);opacity:.5;margin:8px 0 12px}
+h3{font-size:17px;margin:14px 0 6px;color:var(--c)}.dark h3{color:#ffe98a}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:600px){.g{grid-template-columns:1fr}}
+.r{display:flex;align-items:center;gap:10px;border-bottom:1px solid #0002;padding:9px 0}.dark .r{border-color:#fff5}
+input.t{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:0;padding:4px}
+textarea{width:100%;border:1px dashed #0003;border-radius:12px;background:#ffffff55;font:inherit;color:var(--ink);padding:10px;resize:vertical;outline:0;background-image:radial-gradient(#0003 1px,transparent 1px);background-size:16px 16px}
+.dark textarea{border-color:#fff6;background-color:#ffffff12;background-image:radial-gradient(#fff5 1px,transparent 1px)}
+input.c{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--c);border-radius:50%;flex:none;margin:0;display:grid;place-items:center}
+input.c:checked{background:var(--c)}input.c:checked::after{content:'✓';color:#fff;font-size:15px}
+input.s{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;font-size:28px;color:#999}
+input.s::before{content:'★'}input.s:checked{color:#f5b301}
+.tip{background:#0001;border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:14px}.dark .tip{background:#ffffff22}
+.cells{display:grid;gap:8px;margin:6px 0}.cell{background:#0001;border-radius:12px;padding:8px;text-align:center;font-family:'Reem Kufi';display:flex;flex-direction:column;align-items:center;gap:6px}
+.dark .cell{background:#ffffff22}
+.cell span{font-size:24px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0}
+th{background:#0002;font-family:'Reem Kufi';font-size:13px;padding:8px 2px}td{border:1px solid #0003;height:46px;text-align:center}.dark td,.dark th{border-color:#fff6}
+td input.t{width:100%;text-align:center;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tabs .pill{background:none;border:1px solid #fff;color:#fff}.tabs .pill.on{background:#f3e27a;color:#222;border-color:#f3e27a}
+ul.b{list-style:none;padding:0;margin:0}ul.b li{padding:6px 0;line-height:1.7;font-size:15px}ul.b li::before{content:'✦ ';color:var(--c)}
+#cv{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:auto}
+.hint{text-align:center;font-size:11px;opacity:.55;margin-top:14px}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(#cfd9ff,#b9c8fb);color:#2b3499;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash h1{font-size:72px;margin:0 0 26px}
+#splash .v{font-family:'Amiri','Scheherazade New',serif;font-size:30px;line-height:1.9}
+#splash small{opacity:.6;margin-top:6px;font-size:14px}
+#splash .ft{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:12px;opacity:.5}
+.q{max-width:520px;margin:0 auto 18px;line-height:1.8;font-size:16px}
+</style></head><body>
+<div id="splash"><h1 class="k">يقين</h1><div class="v">﴿ ... لَا أَبْرَحُ حَتَّىٰ أَبْلُغَ ... ﴾</div><small>سورة الكهف · ٦٠</small><div class="ft">اضغطي للدخول</div></div>
+<div id="home"></div>
+<div id="view"><div id="tb"></div><div id="pg"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem('yq')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('yq',JSON.stringify(S))}catch(e){}};
+const fmt=d=>d.toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const QS=['ابدئي بخطوة صغيرة اليوم، فالأحلام الكبيرة تُبنى بالتكرار.','التعب مؤقت، والإنجاز يبقى.','لا تقارني بدايتك بنهاية غيرك.','كل يوم دراسة هو لبنة في طريق حلمك.','اللي بيصبر ويجتهد، الله ما بيضيّع تعبه.','انهضي حتى لو متعبة، فالطريق ما بينتظر.','ثقي بنفسك، أنتِ أقدر مما تظنين.','النجاح مجموعة جهود صغيرة تتكرر كل يوم.','لا تؤجلي اليوم ما يقرّبك من حلمك.','الانضباط أقوى من الحماس العابر.','كل صعوبة اليوم هي قصة فخر غداً.','الطريق للطب طويل، لكنه يبدأ بصفحة واحدة تذاكرينها الآن.','لا تستهيني بالدقائق، فهي بتصنع الساعات والسنين.','اجعلي دعاءك رفيق جهدك، وتوكلي على الله.','الفشل مجرد درس، مش نهاية الطريق.','أنتِ بتبني نسخة أقوى منك كل يوم.','ركّزي على التقدم، مش على الكمال.','من جدّ وجد، ومن زرع حصد.','خلّي هدفك أكبر من خوفك.','كل صفحة بتقرئيها بتقرّبك خطوة من حلمك.','اليوم الصعب بيصنع شخصاً أقوى.','لا تنتظري الوقت المثالي، ابدئي بما معك.','الصبر مفتاح الفرج، والاجتهاد باب النجاح.','عاداتك اليوم هي مستقبلك غداً.','قولي لنفسك: أنا قادرة، وكرّريها حتى تصدّقيها.','استمري، فالنتائج الجميلة بتحتاج وقت.','الحلم بدون عمل أمنية، والعمل بدون حلم تعب.','ارتاحي إذا تعبتِ، لكن لا تستسلمي.','كل إنجاز صغير يستحق أن تفرحي فيه.','تذكّري لماذا بدأتِ، وكمّلي.','يقين بالله، وثقة بالنفس، وجهد مستمر.'];
+const qd=d=>QS[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%QS.length];
+let day=new Date(),cur=null,draw=false,tool='pen',col='#25265a',sz=3,cv,cx,undo=[];
+const R=(n,ph)=>Array.from({length:n},()=>`<label class="r"><input type="checkbox" class="c"><input class="t" placeholder="${ph||''}"></label>`).join('');
+const L=(t,n,ph)=>`<h3>${t}</h3>`+R(n,ph);
+const N=(t,h)=>`<h3>${t}</h3><textarea style="height:${h||150}px"></textarea>`;
+const B=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const T=(cols,rows,w)=>`<table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${Array.from({length:rows},()=>`<tr>${cols.map(()=>`<td><input class="t"></td>`).join('')}</tr>`).join('')}</table>`;
+const C=(a,type)=>`<div class="cells" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(x=>`<div class="cell"><span>${type?x[0]:''}</span>${type?'':x}<input type="checkbox" class="c"></div>`).join('')}</div>`;
+const G=(a,b)=>`<div class="g"><div>${a}</div><div>${b}</div></div>`;
+const secTabs=i=>`<div class="tabs">${['الخطة العامة','الاستعداد قبل التحقيق','دورات الطب'].map((t,j)=>`<button class="pill ${i==j?'on':''}" onclick="go('sec${j}')">${t}</button>`).join('')}</div><h2 class="k" style="text-align:center;color:#ffe98a;margin:8px 0">✦ ولي من حلمي نصيب ✦</h2>`;
+const yr=(t,h)=>`<h3>${t}</h3><div class="tip">${h}</div><textarea style="height:150px"></textarea>`;
+const P={
+daily:{t:'المهام اليومية',s:'يومي، صفحة لكل يوم',c:'#e0679d',i:'✿',d:1,h:()=>`<div class="tip">«${qd(day)}»</div>`+G(L('مهامي اليوم',7),L('أهم الأولويات',3)+N('ملاحظات',160))+`<h3>تقييم اليوم</h3><div>${'<input type="checkbox" class="s">'.repeat(5)}</div>`},
+journal:{t:'التدوين اليومي',s:'يومياتي، صفحة لكل يوم',c:'#9b3fc4',i:'✎',d:1,h:()=>`<h3>مزاجي اليوم</h3>`+C(['😊','🙂','😐','😔','😢'],1)+G(N('ممتنة لـ',130),N('تعلّمت اليوم',130))+N('يومياتي',300)},
+relig:{t:'المهام الدينية',s:'صلاتي وأورادي',c:'#2f9e7a',i:'☼',d:1,h:()=>C(['الفجر','الظهر','العصر','المغرب','العشاء'])+G(`<h3>أورادي</h3>`+['ورد القرآن','أذكار الصباح','أذكار المساء','قراءة سورة الملك قبل النوم'].map(x=>`<label class="r"><input type="checkbox" class="c"><span>${x}</span></label>`).join('')+R(2),N('دعاء اليوم',180)+N('خاطرة',180))},
+dua:{t:'أدعيتي',s:'لنفسي ولأهلي ولأهل غزة',c:'#e07a4f',i:'☾',d:1,h:()=>G(`<h3>لنفسي</h3><div class="tip">اللهم ارزقني القوة والثقة، وكلماتٍ طيبة تصل إلى القلوب</div><textarea style="height:200px"></textarea><h3>لعائلتي</h3><div class="tip">اللهم بارك لأهلي في أرزاقهم، وافتح لهم أبواب الفرج واليسر</div><textarea style="height:200px"></textarea>`,`<h3>للناس أجمعين</h3><div class="tip">اللهم اجعل بلاد المسلمين آمنة مطمئنة، وأصلح أحوال الأمة</div><textarea style="height:200px"></textarea><h3>لأهل غزة</h3><div class="tip">اللهم اشفِ جرحاهم، وتقبل شهداءهم، وارحم موتاهم</div><textarea style="height:200px"></textarea>`)},
+study:{t:'الدراسة',s:'خطتي ومواعيدي',c:'#5b44d6',i:'✐',h:()=>G(L('مهام الدراسة',7),N('مواعيد الاختبارات',200)+L('أهدافي',3))},
+plans:{t:'خطط الدراسة',s:'خطة لكل مادة',c:'#d4a82a',i:'☰',h:()=>T(['المادة','خطة الدراسة','الموعد'],7)},
+sched:{t:'جدول المواد',s:'الجدول الأسبوعي للدراسة',c:'#2d93c2',i:'❖',h:()=>T(['المادة','الشعبة','الأيام','موعد المحاضرة'],7)},
+fun:{t:'المتعة',s:'وقتي الحلو',c:'#ef9b2c',i:'✦',h:()=>G(L('أشياء أحب أعملها',7),N('أفلام وكتب أحب أشوفها',200)+N('لحظاتي الحلوة',200))},
+lang:{t:'تعلّم اللغات',s:'الإنجليزية والكورية',c:'#2457d6',i:'文',h:()=>G(`<h3>الإنجليزية</h3><div class="tip">مدة الخطة: ٣ أشهر · ٤٥ دقيقة يومياً</div>`+B(['٥ كلمات جديدة كل يوم، وراجعيها بعد يوم وبعد أسبوع','١٥ دقيقة استماع (بودكاست أو فيديو بترجمة إنجليزية)','اكتبي ٣ جمل عن يومك','سجّلي صوتك ٥ دقائق وانتِ بتحكي','مراجعة الأسبوع كل يوم جمعة'])+`<textarea style="height:260px"></textarea>`,`<h3>الكورية</h3><div class="tip">مدة الخطة: ٦ أشهر · ٣٠ دقيقة يومياً</div>`+B(['الشهر الأول: تعلّمي الهانغول (الحروف) وقراءة المقاطع','من الشهر الثاني: ٥ كلمات يومياً مع جمل التحية والتعريف بالنفس','١٥ دقيقة استماع (أغاني أو دراما بترجمة) وكرّري الجمل','اكتبي جملة وحدة كل يوم بالهانغول','مراجعة الأسبوع كل يوم جمعة'])+`<textarea style="height:260px"></textarea>`)},
+pers:{t:'بناء شخصيتي',s:'إرشادات لأكون أقوى وأوثق',c:'#b0369c',i:'✺',h:()=>`<div class="tip">التغيير الحقيقي بيجي من خطوات صغيرة بتتكرر كل يوم، مش من قرار واحد</div>`+G(`<h3>أتكلّم بثقة</h3>`+B(['احكي بصوت عالٍ ٥ دقائق كل يوم (قدام المرايا أو سجّلي صوتك)','جاوبي بجملتين بدل كلمة وحدة، وابدئي حديثاً مع شخص كل يوم','اقرئي مقالاً قصيراً بصوت مسموع وانتبهي للنبرة والوقفات'])+`<h3>أكون إيجابية</h3>`+B(['اكتبي ٣ أشياء ممتنة لها كل ليلة في التدوين اليومي','غيّري ما بقدر إلى لسا ما قدرت','احتفلي بكل إنجاز صغير، وصاحبي اللي بيشجعك']),`<h3>أكون قوية</h3>`+B(['قولي رأيك بهدوء ووضوح: أنا شايفة، بدل يمكن','تعلّمي تقولي لا بلطف من غير تبرير طويل','خذي قراراً صغيراً كل يوم بنفسك، وتحمّلي نتيجته'])+`<h3>أكون مثقفة</h3>`+B(['اقرئي ٢٠ صفحة كل يوم، كتاب كل شهر','شاهدي أو اسمعي محتوى معرفي ١٥ دقيقة (وثائقيات، بودكاست)','دوّني فكرة جديدة كل يوم وشاركيها مع حدا']))+N('تحدّي هذا الأسبوع',150)},
+habit:{t:'متتبع العادات',s:'عاداتي هذا الأسبوع',c:'#2f5fe0',i:'❋',h:()=>`<table><tr><th style="width:26%">العادة</th>${['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(x=>`<th>${x}</th>`).join('')}</tr>${Array.from({length:7},()=>`<tr><td><input class="t"></td>${'<td><input type="checkbox" class="c" style="margin:auto"></td>'.repeat(7)}</tr>`).join('')}</table>`},
+sec0:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',dark:1,h:()=>secTabs(0)+G(yr('السنة الأولى · الأساس','ارفعي معدلك وتبني عادات الدراسة، وابدئي بتقوية إنجليزيتك العلمية')+yr('السنة الثالثة · البحث','حدّدي الدول والجامعات وشروطها، وجهزي لاختبارات اللغة والقبول'),yr('السنة الثانية · الخبرة','تطوعي أو تدربي في مختبر، وابني علاقة طيبة مع أساتذتك للتوصيات')+yr('السنة الرابعة · التقديم','جهزي الوثائق والبيان الشخصي والمنح، وقدمي بدري'))},
+sec1:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',dark:1,h:()=>secTabs(1)+G(`<h3>قبل التحقيق</h3>`+['رفع المعدل التراكمي لأعلى مستوى ممكن','تقوية الإنجليزية وشهادة اللغة المطلوبة','اختبار القبول المطلوب (يختلف حسب الجامعة والدولة)','خبرة مخبرية أو تطوع في مجال صحي','رسائل توصية من الأساتذة','كتابة البيان الشخصي: لماذا الطب؟','البحث عن المنح وتكاليف الدراسة والإقامة','تجهيز الوثائق: الشهادات والمصدقات والترجمات'].map(x=>`<label class="r"><input type="checkbox" class="c"><span>${x}</span></label>`).join(''),N('الدول والجامعات التي أفكر فيها',200)+N('ملاحظاتي',200))},
+sec2:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',dark:1,h:()=>secTabs(2)+G(`<h3>دورات مقترحة</h3>`+['التشريح','وظائف الأعضاء (الفسيولوجيا)','الكيمياء الحيوية','المصطلحات الطبية','علم الأدوية','مهارات التواصل مع المرضى','الإسعافات الأولية والإنعاش القلبي الأساسي','مهارات البحث العلمي'].map(x=>`<label class="r"><input type="checkbox" class="c"><span>${x}</span></label>`).join('')+`<div class="tip">ابحثي عنها في منصات مثل Khan Academy وedX وCoursera</div>`,`<h3>دوراتي</h3>`+T(['الدورة','المنصة','الحالة'],7))}
+};
+const ORDER=['daily','journal','relig','dua','study','plans','sched','fun','lang','pers','habit','sec0'];
+function home(){
+ $('#view').style.display='none';$('#home').style.display='block';
+ $('#home').innerHTML=`<h1 class="k">يقين</h1><div class="d">${fmt(new Date())}</div><div class="or">✦ ✿ ✦</div><div class="q">«${qd(new Date())}»</div><div class="grid">${ORDER.map(k=>{const p=P[k];return `<button class="card ${k=='sec0'?'dk':''}" onclick="go('${k}')"><i style="background:${p.c};${k=='sec0'?'color:#222':''}">${p.i}</i><b>${p.t}</b><small>${p.s}</small></button>`}).join('')}</div>`;
+ window.scrollTo(0,0);
+}
+function go(k){
+ cur=k;const p=P[k];draw=false;
+ $('#home').style.display='none';$('#view').style.display='block';
+ const pg=$('#pg');pg.className=p.dark?'dark':'';pg.style.setProperty('--c',p.c);
+ col=p.dark?'#fff5c0':'#25265a';
+ const dateNav=p.d?`<div class="nav"><button class="pill" onclick="mv(-1)">›</button><button class="pill" onclick="day=new Date();go(cur)">اليوم</button><button class="pill" onclick="mv(1)">‹</button></div>`:'';
+ pg.innerHTML=`<div class="hd"><div class="ic">${p.i}</div><div><h2 class="k">${p.t}</h2><small>${p.d?fmt(day):p.s}</small></div><div class="sp"></div>${dateNav}<button class="pill" onclick="home()">⌂ الرئيسية</button></div><hr>${p.h()}<div class="hint">فعّلي ✍ للكتابة بالقلم · اقرصي بإصبعين للتكبير والتحريك</div>`;
+ const key=k+(p.d?'_'+dk(day):'');pg.dataset.key=key;
+ pg.querySelectorAll('input:not([type]),input.t,input.c,input.s,textarea').forEach((el,i)=>{
+  const id='f_'+key+'_'+i,ck=el.type=='checkbox';
+  if(S[id]!==undefined){ck?el.checked=S[id]:el.value=S[id]}
+  el.addEventListener('input',()=>{S[id]=ck?el.checked:el.value;save()});
+ });
+ toolbar();window.scrollTo(0,0);
+ requestAnimationFrame(()=>setTimeout(cvInit,150));
+}
+function mv(n){day=new Date(day.getTime()+n*864e5);go(cur)}
+function toolbar(){
+ const T=[['pen','حبر'],['pencil','رصاص'],['bold','عريض'],['hl','هايلايت'],['er','ممحاة']];
+ $('#tb').innerHTML=`<button id="dw" class="${draw?'on':''}" onclick="draw=!draw;toolbar();cvMode()">✍ ${draw?'الرسم شغّال':'تفعيل القلم'}</button>`+(draw?T.map(([k,n])=>`<button class="${tool==k?'on':''}" onclick="tool='${k}';toolbar()">${n}</button>`).join('')+`<input type="color" value="${col.length==7?col:'#25265a'}" onchange="col=this.value"><input type="range" min="1" max="12" value="${sz}" oninput="sz=+this.value"><button onclick="sc(-1)">↑</button><button onclick="sc(1)">↓</button><button onclick="un()">تراجع</button><button onclick="clr()">مسح</button>`:'');
+}
+let strokes=[],base=null,cs=null,penSeen=false,ptrs=new Set(),SC=2,DK='',tm=0;
+function sty(s,p){cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.strokeStyle=s.c;cx.lineCap='round';cx.lineJoin='round';let w=s.w;
+ if(s.t=='pencil')cx.globalAlpha=.6;if(s.t=='bold')w*=2.5;if(s.t=='hl'){cx.globalAlpha=.3;w*=5;cx.lineCap='butt'}if(s.t=='er'){cx.globalCompositeOperation='destination-out';w*=5}
+ cx.lineWidth=Math.max(.5,w*SC*(p||1))}
+function seg(s,i){const P=s.p,K=cv.width;sty(s,P[i][2]);cx.beginPath();
+ if(i<2){cx.moveTo(P[0][0]*K,P[0][1]*K);cx.lineTo(P[i][0]*K,P[i][1]*K)}
+ else{const a=P[i-2],b=P[i-1],c=P[i];cx.moveTo((a[0]+b[0])/2*K,(a[1]+b[1])/2*K);cx.quadraticCurveTo(b[0]*K,b[1]*K,(b[0]+c[0])/2*K,(b[1]+c[1])/2*K)}
+ cx.stroke()}
+function fin(s){const P=s.p,n=P.length;if(n<3)return;const K=cv.width,a=P[n-2],c=P[n-1];sty(s,c[2]);cx.beginPath();cx.moveTo((a[0]+c[0])/2*K,(a[1]+c[1])/2*K);cx.lineTo(c[0]*K,c[1]*K);cx.stroke()}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);
+ const go=()=>strokes.forEach(s=>{for(let i=0;i<s.p.length;i++)seg(s,i);fin(s)});
+ if(base){const im=new Image();im.onload=()=>{cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(im,0,0,cv.width,cv.height);go()};im.src=base}else go()}
+function persist(){clearTimeout(tm);tm=setTimeout(()=>{S['d_'+DK]={s:strokes,b:base};save()},250)}
+function cvInit(){
+ const pg=$('#pg');if(!pg)return;DK=pg.dataset.key;
+ SC=Math.max(2,window.devicePixelRatio||1);
+ cv=document.createElement('canvas');cv.id='cv';cv.width=pg.offsetWidth*SC;cv.height=pg.offsetHeight*SC;
+ cv.style.userSelect='none';cv.oncontextmenu=e=>e.preventDefault();pg.appendChild(cv);
+ cx=cv.getContext('2d',{desynchronized:true});
+ const v=S['d_'+DK];strokes=[];base=null;cs=null;ptrs.clear();
+ if(typeof v=='string')base=v;else if(v){strokes=v.s||[];base=v.b||null}
+ redraw();
+ const add=(e,r)=>{const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.width,P=cs.p,l=P[P.length-1];
+  if(l&&Math.abs(l[0]-x)<.0006&&Math.abs(l[1]-y)<.0006)return false;
+  const p=e.pointerType=='pen'&&e.pressure>0?+(.4+e.pressure).toFixed(2):1;
+  P.push([+x.toFixed(4),+y.toFixed(4),p]);return true};
+ cv.onpointerdown=e=>{
+  if(!draw)return;
+  if(e.pointerType=='pen')penSeen=true;
+  if(e.pointerType=='touch'&&penSeen)return;
+  ptrs.add(e.pointerId);
+  if(ptrs.size>1){if(cs){strokes.pop();cs=null;redraw()}return}
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  cs={t:tool,c:col,w:sz,p:[]};strokes.push(cs);add(e,cv.getBoundingClientRect());seg(cs,0);e.preventDefault()};
+ cv.onpointermove=e=>{
+  if(!cs||!ptrs.has(e.pointerId))return;
+  const r=cv.getBoundingClientRect(),ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
+  (ev.length?ev:[e]).forEach(x=>{if(add(x,r))seg(cs,cs.p.length-1)});e.preventDefault()};
+ cv.onpointerup=cv.onpointercancel=e=>{
+  ptrs.delete(e.pointerId);
+  if(e.type=='pointercancel'&&cs){strokes.pop();cs=null;redraw();return}
+  if(cs){fin(cs);cs=null;persist()}};
+ cvMode();
+}
+function cvMode(){if(cv){cv.style.pointerEvents=draw?'auto':'none';cv.style.touchAction=draw?'pinch-zoom':'auto'}}
+function un(){if(!cx||!strokes.length)return;strokes.pop();redraw();persist()}
+function clr(){if(!cx||!confirm('مسح كل الرسم في هذه الصفحة؟'))return;strokes=[];base=null;redraw();clearTimeout(tm);delete S['d_'+DK];save()}
+function sc(n){window.scrollBy({top:n*innerHeight*.7,behavior:'smooth'})}
+home();
+const sp=$('#splash');const hideSp=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),800)};sp.onclick=hideSp;setTimeout(hideSp,3200);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
