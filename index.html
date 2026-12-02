@@ -79,7 +79,7 @@ const L=(t,n,ph)=>`<h3>${t}</h3>`+R(n,ph);
 const N=(t,h)=>`<h3>${t}</h3><textarea style="height:${h||150}px"></textarea>`;
 const B=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const T=(cols,rows,w)=>`<table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${Array.from({length:rows},()=>`<tr>${cols.map(()=>`<td><input class="t"></td>`).join('')}</tr>`).join('')}</table>`;
-const C=(a,type)=>`<div class="cells" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(x=>`<div class="cell"><span>${type?x[0]:''}</span>${type?'':x}<input type="checkbox" class="c"></div>`).join('')}</div>`;
+const C=(a,type)=>`<div class="cells" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(x=>`<div class="cell"><span>${type?x:''}</span>${type?'':x}<input type="checkbox" class="c"></div>`).join('')}</div>`;
 const G=(a,b)=>`<div class="g"><div>${a}</div><div>${b}</div></div>`;
 const secTabs=i=>`<div class="tabs">${['الخطة العامة','الاستعداد قبل التحقيق','دورات الطب'].map((t,j)=>`<button class="pill ${i==j?'on':''}" onclick="go('sec${j}')">${t}</button>`).join('')}</div><h2 class="k" style="text-align:center;color:#ffe98a;margin:8px 0">✦ ولي من حلمي نصيب ✦</h2>`;
 const yr=(t,h)=>`<h3>${t}</h3><div class="tip">${h}</div><textarea style="height:150px"></textarea>`;
