@@ -141,10 +141,10 @@ function redraw(){cx.clearRect(0,0,cv.width,cv.height);
 function persist(){clearTimeout(tm);tm=setTimeout(()=>{S['d_'+DK]={s:strokes,b:base};save()},250)}
 function cvInit(){
  const pg=$('#pg');if(!pg)return;DK=pg.dataset.key;
- SC=Math.max(2,window.devicePixelRatio||1);
- cv=document.createElement('canvas');cv.id='cv';cv.width=pg.offsetWidth*SC;cv.height=pg.offsetHeight*SC;
+ SC=Math.min(2,Math.max(1,window.devicePixelRatio||1));while(pg.offsetWidth*SC*pg.offsetHeight*SC>9e6&&SC>.5)SC-=.25;
+ cv=document.createElement('canvas');cv.id='cv';cv.width=Math.round(pg.offsetWidth*SC);cv.height=Math.round(pg.offsetHeight*SC);cv.style.background='transparent';
  cv.style.userSelect='none';cv.oncontextmenu=e=>e.preventDefault();pg.appendChild(cv);
- cx=cv.getContext('2d',{desynchronized:true});
+ try{cx=cv.getContext('2d',{alpha:true})}catch(_){cx=cv.getContext('2d')}
  const v=S['d_'+DK];strokes=[];base=null;cs=null;ptrs.clear();
  if(typeof v=='string')base=v;else if(v){strokes=v.s||[];base=v.b||null}
  redraw();
