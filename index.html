@@ -13,12 +13,12 @@ h1,h2,h3,.k{font-family:'Reem Kufi',Tajawal,sans-serif}
 #home h1{font-size:54px;margin:4px 0 0}#home .d{opacity:.8;font-size:14px}
 .or{color:#f3c6e8;letter-spacing:6px;margin:10px 0}.q{color:#d9deff;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:auto}
-.card{border:0;border-radius:18px;padding:16px 6px;background:#e4e6ff;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px}
+.card{border:0;border-radius:18px;padding:16px 6px;background:var(--card,#e4e6ff);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px}
 .card i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px}
 .card b{font-family:'Reem Kufi';font-size:15px}.card small{font-size:11px;opacity:.65}
 .card.dk{background:#2b3499;color:#fff;border:1px solid #e9d36a}
 #view{display:none}
-#tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#141a33;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;border-bottom:1px solid #334}
+#tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#141a33;padding:8px 54px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;border-bottom:1px solid #334}
 #tb button,#tb input[type=color]{border:1px solid #7ad;background:none;color:#fff;border-radius:20px;padding:6px 11px;font:inherit;font-size:13px}
 #tb button.on{background:#7ad;color:#112}#tb input[type=color]{padding:0;width:32px;height:32px;border-radius:50%}
 #tb input[type=range]{width:70px}
@@ -61,8 +61,27 @@ ul.b{list-style:none;padding:0;margin:0}ul.b li{padding:6px 0;line-height:1.7;fo
 #splash small{opacity:.6;margin-top:6px;font-size:14px}
 #splash .ft{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:12px;opacity:.5}
 .q{max-width:520px;margin:0 auto 18px;line-height:1.8;font-size:16px}
+
+#mn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;z-index:50;width:42px;height:42px;border-radius:12px;border:1px solid #7ad8;background:#141a33e6;color:#fff;font-size:22px;line-height:1}
+#dr{position:fixed;inset:0;z-index:80;background:#0008;display:none}#dr.on{display:block}
+.pn{position:absolute;top:0;right:0;bottom:0;width:min(84%,320px);background:#141a33;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 24px;overflow:auto}
+.pn h2{margin:0 0 8px;font-size:24px}.pn h3{color:#f3e27a;margin:18px 0 6px}
+.mi{display:block;width:100%;text-align:right;background:#ffffff14;color:#fff;border:0;border-radius:12px;padding:13px;margin:8px 0;font:inherit;font-size:16px}
+.th{display:flex;align-items:center;gap:12px;width:100%;background:#ffffff0f;border:2px solid transparent;color:#fff;border-radius:12px;padding:10px;margin:6px 0;font:inherit;font-size:15px}
+.th.on{border-color:#f3e27a}.th i{display:flex;direction:ltr}.th i b{width:20px;height:20px;border-radius:50%;margin-right:-7px;border:1px solid #fff6}
+.phg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.ph{position:relative}.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:#0002}
+.ph button{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:0;background:#000a;color:#fff}
+.ph small{position:absolute;bottom:4px;right:6px;background:#000a;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px}
+#bigv{position:fixed;inset:0;z-index:90;background:#000e;display:grid;place-items:center}#bigv img{max-width:94%;max-height:90%;border-radius:12px}
+body.nt .r,body.nt td,body.nt th{border-color:#fff4}body.nt .tip,body.nt .cell{background:#ffffff18}body.nt textarea{background-color:#ffffff10}
 </style></head><body>
 <div id="splash"><h1 class="k">يقين</h1><div class="v">﴿ ... لَا أَبْرَحُ حَتَّىٰ أَبْلُغَ ... ﴾</div><small>سورة الكهف · ٦٠</small><div class="ft">اضغطي للدخول</div></div>
+<button id="mn" onclick="menu()" aria-label="القائمة">☰</button>
+<div id="dr" onclick="if(event.target==this)menu()"><div class="pn"><h2 class="k">القائمة</h2>
+<button class="mi" onclick="menu();home()">⌂ الرئيسية</button>
+<button class="mi" onclick="menu();day=new Date();go('outfit')">👗 أوتفيت اليوم</button>
+<h3>🎨 الثيم</h3><div id="ths"></div></div></div>
 <div id="home"></div>
 <div id="view"><div id="tb"></div><div id="pg"></div></div>
 <script>
@@ -73,6 +92,32 @@ const fmt=d=>d.toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',m
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const QS=['ابدئي بخطوة صغيرة اليوم، فالأحلام الكبيرة تُبنى بالتكرار.','التعب مؤقت، والإنجاز يبقى.','لا تقارني بدايتك بنهاية غيرك.','كل يوم دراسة هو لبنة في طريق حلمك.','اللي بيصبر ويجتهد، الله ما بيضيّع تعبه.','انهضي حتى لو متعبة، فالطريق ما بينتظر.','ثقي بنفسك، أنتِ أقدر مما تظنين.','النجاح مجموعة جهود صغيرة تتكرر كل يوم.','لا تؤجلي اليوم ما يقرّبك من حلمك.','الانضباط أقوى من الحماس العابر.','كل صعوبة اليوم هي قصة فخر غداً.','الطريق للطب طويل، لكنه يبدأ بصفحة واحدة تذاكرينها الآن.','لا تستهيني بالدقائق، فهي بتصنع الساعات والسنين.','اجعلي دعاءك رفيق جهدك، وتوكلي على الله.','الفشل مجرد درس، مش نهاية الطريق.','أنتِ بتبني نسخة أقوى منك كل يوم.','ركّزي على التقدم، مش على الكمال.','من جدّ وجد، ومن زرع حصد.','خلّي هدفك أكبر من خوفك.','كل صفحة بتقرئيها بتقرّبك خطوة من حلمك.','اليوم الصعب بيصنع شخصاً أقوى.','لا تنتظري الوقت المثالي، ابدئي بما معك.','الصبر مفتاح الفرج، والاجتهاد باب النجاح.','عاداتك اليوم هي مستقبلك غداً.','قولي لنفسك: أنا قادرة، وكرّريها حتى تصدّقيها.','استمري، فالنتائج الجميلة بتحتاج وقت.','الحلم بدون عمل أمنية، والعمل بدون حلم تعب.','ارتاحي إذا تعبتِ، لكن لا تستسلمي.','كل إنجاز صغير يستحق أن تفرحي فيه.','تذكّري لماذا بدأتِ، وكمّلي.','يقين بالله، وثقة بالنفس، وجهد مستمر.'];
 const qd=d=>QS[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%QS.length];
+const TH={
+def:{n:'البنفسجي (الأصلي)',bg:'#1b2340',pg:'#e9ecff',ink:'#25265a',card:'#e4e6ff',acc:null},
+blue:{n:'أزرق وأبيض',bg:'#1747b8',pg:'#ffffff',ink:'#0f2f73',card:'#f3f7ff',acc:'#1f6feb'},
+burg:{n:'برغندي',bg:'#4f0d27',pg:'#fdf3f5',ink:'#4a0d20',card:'#f8e4e9',acc:'#8e1b45'},
+rose:{n:'وردي',bg:'#8f2d5c',pg:'#fff3f8',ink:'#5e1a3d',card:'#ffe6f0',acc:'#d63384'},
+green:{n:'أخضر زيتي',bg:'#173a31',pg:'#f2f8f4',ink:'#173a31',card:'#e1f0e7',acc:'#2f8f6b'},
+beige:{n:'بيج وذهبي',bg:'#4a3a2a',pg:'#fbf6ee',ink:'#4a3a2a',card:'#f3e9d8',acc:'#b8862f'},
+night:{n:'ليلي',bg:'#0b0d17',pg:'#1d2136',ink:'#e8ebff',card:'#262b47',acc:'#8ea0ff'}};
+const th=()=>{let k='def';try{k=localStorage.getItem('yqth')||'def'}catch(e){}return TH[k]||TH.def};
+function drawThs(){const c=th();$('#ths').innerHTML=Object.entries(TH).map(([k,t])=>`<button class="th ${t===c?'on':''}" onclick="applyTheme('${k}')"><i><b style="background:${t.bg}"></b><b style="background:${t.pg}"></b><b style="background:${t.acc||'#6b5ce7'}"></b></i>${t.n}</button>`).join('')}
+function applyTheme(k,init){if(!TH[k])k='def';try{localStorage.setItem('yqth',k)}catch(e){}
+ const t=TH[k],r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--pgb',t.pg);r.setProperty('--ink',t.ink);r.setProperty('--card',t.card);
+ document.body.classList.toggle('nt',k=='night');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg;drawThs();
+ if(!init){if($('#view').style.display=='block')go(cur);else home()}}
+function menu(){$('#dr').classList.toggle('on')}
+const phGet=k=>{try{return JSON.parse(localStorage.getItem('yqo_'+k)||'[]')}catch(e){return[]}};
+const kd=k=>{const[y,m,d]=k.split('-');return new Date(+y,m-1,+d)};
+function shrink(f){return new Promise(r=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=u})}
+async function addPh(fl){const key=dk(day),a=phGet(key);for(const f of fl){const u=await shrink(f);if(u)a.push(u)}
+ try{localStorage.setItem('yqo_'+key,JSON.stringify(a))}catch(e){alert('المساحة ممتلئة، احذفي بعض الصور القديمة')}go('outfit')}
+function delPh(i){if(!confirm('حذف هذه الصورة؟'))return;const key=dk(day),a=phGet(key);a.splice(i,1);try{if(a.length)localStorage.setItem('yqo_'+key,JSON.stringify(a));else localStorage.removeItem('yqo_'+key)}catch(e){}go('outfit')}
+function big(u){const v=document.createElement('div');v.id='bigv';v.innerHTML='<img src="'+u+'">';v.onclick=()=>v.remove();document.body.appendChild(v)}
+function renderPh(){const key=dk(day),a=phGet(key);
+ $('#ph').innerHTML=a.length?a.map((u,i)=>`<div class="ph"><img src="${u}" onclick="big(phGet('${key}')[${i}])"><button onclick="delPh(${i})">✕</button></div>`).join(''):'<div class="tip" style="grid-column:1/-1">ما في صور لهذا اليوم. اضغطي «إضافة صور»</div>';
+ const ks=Object.keys(localStorage).filter(k=>k.startsWith('yqo_')&&k!='yqo_'+key).map(k=>k.slice(4)).filter(k=>phGet(k).length).sort((x,y)=>kd(y)-kd(x)).slice(0,12);
+ $('#gal').innerHTML=ks.length?ks.map(k=>{const d=kd(k);return `<div class="ph" onclick="day=new Date(${d.getFullYear()},${d.getMonth()},${d.getDate()});go('outfit')"><img src="${phGet(k)[0]}"><small>${d.getDate()}/${d.getMonth()+1}</small></div>`}).join(''):'<div class="tip" style="grid-column:1/-1">لسا ما في أوتفيتات سابقة</div>'}
 let day=new Date(),cur=null,draw=false,tool='pen',col='#25265a',sz=3,cv,cx,undo=[];
 const R=(n,ph)=>Array.from({length:n},()=>`<label class="r"><input type="checkbox" class="c"><input class="t" placeholder="${ph||''}"></label>`).join('');
 const L=(t,n,ph)=>`<h3>${t}</h3>`+R(n,ph);
@@ -99,17 +144,18 @@ sec0:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',da
 sec1:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',dark:1,h:()=>secTabs(1)+G(`<h3>قبل التحقيق</h3>`+['رفع المعدل التراكمي لأعلى مستوى ممكن','تقوية الإنجليزية وشهادة اللغة المطلوبة','اختبار القبول المطلوب (يختلف حسب الجامعة والدولة)','خبرة مخبرية أو تطوع في مجال صحي','رسائل توصية من الأساتذة','كتابة البيان الشخصي: لماذا الطب؟','البحث عن المنح وتكاليف الدراسة والإقامة','تجهيز الوثائق: الشهادات والمصدقات والترجمات'].map(x=>`<label class="r"><input type="checkbox" class="c"><span>${x}</span></label>`).join(''),N('الدول والجامعات التي أفكر فيها',200)+N('ملاحظاتي',200))},
 sec2:{t:'الخطة السرية',s:'حلمي بالطب',c:'#f3e27a',i:'✧',dark:1,h:()=>secTabs(2)+G(`<h3>دورات مقترحة</h3>`+['التشريح','وظائف الأعضاء (الفسيولوجيا)','الكيمياء الحيوية','المصطلحات الطبية','علم الأدوية','مهارات التواصل مع المرضى','الإسعافات الأولية والإنعاش القلبي الأساسي','مهارات البحث العلمي'].map(x=>`<label class="r"><input type="checkbox" class="c"><span>${x}</span></label>`).join('')+`<div class="tip">ابحثي عنها في منصات مثل Khan Academy وedX وCoursera</div>`,`<h3>دوراتي</h3>`+T(['الدورة','المنصة','الحالة'],7))}
 };
+P.outfit={t:'أوتفيت اليوم',s:'إطلالتي بالجامعة',c:'#c2548a',i:'♛',d:1,h:()=>`<div style="margin:8px 0"><label class="pill" style="cursor:pointer;display:inline-block">📷 إضافة صور<input type="file" accept="image/*" multiple hidden onchange="addPh(this.files)"></label></div><div id="ph" class="phg"></div><h3>المناسبة / المحاضرات</h3><label class="r"><input class="t" placeholder="مثال: محاضرة التشريح"></label><h3>تقييم الإطلالة</h3><div>${'<input type="checkbox" class="s">'.repeat(5)}</div>`+N('ملاحظات الأوتفيت',100)+`<h3>أوتفيتات سابقة</h3><div id="gal" class="phg"></div>`};
 const ORDER=['daily','journal','relig','dua','study','plans','sched','fun','lang','pers','habit','sec0'];
 function home(){
  $('#view').style.display='none';$('#home').style.display='block';
- $('#home').innerHTML=`<h1 class="k">يقين</h1><div class="d">${fmt(new Date())}</div><div class="or">✦ ✿ ✦</div><div class="q">«${qd(new Date())}»</div><div class="grid">${ORDER.map(k=>{const p=P[k];return `<button class="card ${k=='sec0'?'dk':''}" onclick="go('${k}')"><i style="background:${p.c};${k=='sec0'?'color:#222':''}">${p.i}</i><b>${p.t}</b><small>${p.s}</small></button>`}).join('')}</div>`;
+ $('#home').innerHTML=`<h1 class="k">يقين</h1><div class="d">${fmt(new Date())}</div><div class="or">✦ ✿ ✦</div><div class="q">«${qd(new Date())}»</div><div class="grid">${ORDER.map(k=>{const p=P[k];return `<button class="card ${k=='sec0'?'dk':''}" onclick="go('${k}')"><i style="background:${(k!='sec0'&&th().acc)||p.c};${k=='sec0'?'color:#222':''}">${p.i}</i><b>${p.t}</b><small>${p.s}</small></button>`}).join('')}</div>`;
  window.scrollTo(0,0);
 }
 function go(k){
  cur=k;const p=P[k];draw=false;
  $('#home').style.display='none';$('#view').style.display='block';
- const pg=$('#pg');pg.className=p.dark?'dark':'';pg.style.setProperty('--c',p.c);
- col=p.dark?'#fff5c0':'#25265a';
+ const pg=$('#pg');pg.className=p.dark?'dark':'';pg.style.setProperty('--c',(!p.dark&&th().acc)||p.c);
+ col=p.dark?'#fff5c0':th().ink;
  const dateNav=p.d?`<div class="nav"><button class="pill" onclick="mv(-1)">›</button><button class="pill" onclick="day=new Date();go(cur)">اليوم</button><button class="pill" onclick="mv(1)">‹</button></div>`:'';
  pg.innerHTML=`<div class="hd"><div class="ic">${p.i}</div><div><h2 class="k">${p.t}</h2><small>${p.d?fmt(day):p.s}</small></div><div class="sp"></div>${dateNav}<button class="pill" onclick="home()">⌂ الرئيسية</button></div><hr>${p.h()}<div class="hint">فعّلي ✍ للكتابة بالقلم · اقرصي بإصبعين للتكبير والتحريك</div>`;
  const key=k+(p.d?'_'+dk(day):'');pg.dataset.key=key;
@@ -118,7 +164,7 @@ function go(k){
   if(S[id]!==undefined){ck?el.checked=S[id]:el.value=S[id]}
   el.addEventListener('input',()=>{S[id]=ck?el.checked:el.value;save()});
  });
- toolbar();window.scrollTo(0,0);
+ if(k=='outfit')renderPh();toolbar();window.scrollTo(0,0);
  requestAnimationFrame(()=>setTimeout(cvInit,150));
 }
 function mv(n){day=new Date(day.getTime()+n*864e5);go(cur)}
@@ -174,6 +220,7 @@ function cvMode(){if(cv){cv.style.pointerEvents=draw?'auto':'none';cv.style.touc
 function un(){if(!cx||!strokes.length)return;strokes.pop();redraw();persist()}
 function clr(){if(!cx||!confirm('مسح كل الرسم في هذه الصفحة؟'))return;strokes=[];base=null;redraw();clearTimeout(tm);delete S['d_'+DK];save()}
 function sc(n){window.scrollBy({top:n*innerHeight*.7,behavior:'smooth'})}
+applyTheme(localStorage.getItem('yqth')||'def',1);
 home();
 const sp=$('#splash');const hideSp=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),800)};sp.onclick=hideSp;setTimeout(hideSp,3200);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
