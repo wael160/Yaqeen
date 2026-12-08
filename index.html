@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-<meta name="theme-color" content="#1b2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=10, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#1b2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <title>يقين</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='.9em' font-size='9'%3E✨%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px)
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
@@ -24,6 +24,7 @@ body{
   background-attachment:fixed;
   color:#fff;
   font-family:Tajawal,system-ui,sans-serif;
+  min-height:100dvh;
   min-height:100vh;
   overflow-x:hidden;
 }
@@ -79,7 +80,8 @@ h1,h2,h3,.k{font-family:'Reem Kufi',Tajawal,sans-serif}
   border-radius:24px;
   padding:18px 16px 36px;
   min-height:74vh;
-  transform-origin:top center;
+  transform-origin:0 0;
+  will-change:transform;
 }
 .hd{position:relative;z-index:20;display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
 .hd .ic{
@@ -188,16 +190,48 @@ ul.b{list-style:none;padding:0;margin:0}ul.b li{padding:6px 0;line-height:1.7;fo
 #splash small{opacity:.8;margin-top:8px;font-size:12px}
 #splash .ft{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:11px;opacity:.75;letter-spacing:.5px}
 
-/* زر القائمة والدرج الزجاجي */
-#mn{
-  position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:60;
-  width:42px;height:42px;border-radius:14px;
+/* أزرار التحكم العلوية (القائمة + ملء الشاشة + مؤشر التكبير) */
+#top-ctrls{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:65;
+  display:flex;align-items:center;gap:8px;
+}
+.top-btn{
+  height:42px;min-width:42px;padding:0 11px;border-radius:14px;
   border:1px solid rgba(255,255,255,0.35);
   background:rgba(20,26,51,0.52);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   box-shadow:0 4px 16px rgba(0,0,0,0.2);
-  color:#fff;font-size:20px;line-height:1;cursor:pointer
+  color:#fff;font-size:18px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;
 }
+.top-btn:active{transform:scale(0.94)}
+#zoom-badge{
+  display:none;
+  height:42px;padding:0 12px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.35);
+  background:rgba(20,26,51,0.68);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.25);
+  color:#ffd60a;font-family:Tajawal,sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;align-items:center;gap:5px;
+}
+#zoom-badge.show{display:flex}
+
+/* وضع ملء الشاشة الكامل داخل التطبيق */
+body.app-fs #home{padding-top:18px}
+body.app-fs #view{padding-bottom:120px}
+body.app-fs #pg{
+  margin:0 auto;
+  width:100vw;
+  max-width:100vw;
+  min-height:100dvh;
+  min-height:100vh;
+  border-radius:0;
+  border-left:0;border-right:0;
+  padding-top:calc(env(safe-area-inset-top,0px) + 56px);
+}
+body.app-fs #cv-wrap{border-radius:0}
+
 #dr{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);display:none}#dr.on{display:block}
 .pn{
   position:absolute;top:0;right:0;bottom:0;width:min(84%,320px);
@@ -218,7 +252,7 @@ body.nt textarea{background-color:rgba(255,255,255,0.07);border-color:rgba(255,2
 body.nt table{background:rgba(255,255,255,0.05)}
 
 /* =========================================================
-   شريط أدوات القلم الزجاجي (Apple PencilKit Glass UI - مطابق للصورة)
+   شريط أدوات القلم الزجاجي (Apple PencilKit Glass UI)
    ========================================================= */
 #pk-dock{
   position:fixed;
@@ -278,7 +312,6 @@ body.nt table{background:rgba(255,255,255,0.05)}
   background:rgba(255,255,255,0.45);
 }
 
-/* حاوية الأقلام الكبيرة المطابقة للصور تماماً مع مساحة علوية لخروج رأس القلم دون قص */
 .pk-tools{
   display:flex;
   align-items:flex-end;
@@ -333,7 +366,6 @@ body.nt table{background:rgba(255,255,255,0.05)}
 }
 .pk-tool.active .pk-sz-badge{opacity:0.95}
 
-/* أزرار الدوائر في الشريط */
 .pk-actions{
   display:flex;
   align-items:center;
@@ -380,7 +412,6 @@ body.nt table{background:rgba(255,255,255,0.05)}
 }
 .pk-circle-btn:active{transform:scale(0.92)}
 
-/* الدائرة الزجاجية المصغرة عند الطي (مطابقة للصورة الأولى) */
 #pk-mini{
   position:fixed;
   bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
@@ -404,7 +435,6 @@ body.nt table{background:rgba(255,255,255,0.05)}
 #pk-mini.show{display:flex}
 #pk-mini svg{width:38px;height:74px;transform:translateY(8px)}
 
-/* قائمة زر + الزجاجية بأيقونات خطية أنيقة بدون إيموجي */
 #pk-plus-pop{
   position:fixed;
   bottom:calc(env(safe-area-inset-bottom,0px) + 120px);
@@ -460,7 +490,6 @@ body.nt table{background:rgba(255,255,255,0.05)}
 }
 .pk-opt-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-/* لوحة الألوان + سُمك القلم المستقل لكل أداة */
 #pk-col-pop{
   position:fixed;
   bottom:calc(env(safe-area-inset-bottom,0px) + 120px);
@@ -541,10 +570,21 @@ body.nt table{background:rgba(255,255,255,0.05)}
 
 <div id="splash"><h1 class="k">يقين</h1><div class="v">﴿ ... لَا أَبْرَحُ حَتَّىٰ أَبْلُغَ ... ﴾</div><small>سورة الكهف · ٦٠</small><div class="ft">اضغطي للدخول</div></div>
 
-<button id="mn" onclick="menu()" aria-label="القائمة">☰</button>
+<div id="top-ctrls">
+  <button class="top-btn" id="mn" onclick="menu()" aria-label="القائمة">☰</button>
+  <button class="top-btn" id="fs-btn" onclick="toggleFullscreen()" aria-label="ملء الشاشة" title="ملء الشاشة الكامل">
+    <svg id="fs-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+  </button>
+  <button id="zoom-badge" onclick="resetZoom()" title="اضغطي لإعادة الحجم الطبيعي ١٠٠٪">
+    <span id="zoom-txt">100%</span>
+    <span style="font-size:11px;opacity:.85">↺</span>
+  </button>
+</div>
 
 <div id="dr" onclick="if(event.target==this)menu()"><div class="pn"><h2 class="k">القائمة</h2>
 <button class="mi" onclick="menu();home()">⌂ الرئيسية</button>
+<button class="mi" id="dr-fs-btn" onclick="menu();toggleFullscreen()">⛶ ملء الشاشة الكامل</button>
+<button class="mi" onclick="menu();resetZoom()">↺ إعادة حجم الشاشة ١٠٠٪</button>
 <h3>الثيم</h3><div id="ths"></div></div></div>
 
 <div id="home"></div>
@@ -619,6 +659,154 @@ const save=()=>{try{localStorage.setItem('yq',JSON.stringify(S))}catch(e){}};
 const fmt=d=>d.toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 
+/* =========================================================
+   التحكم بوضع ملء الشاشة الكامل (Fullscreen) والتكبير حتى 1000%
+   ========================================================= */
+let isAppFs=false;
+const MAX_ZOOM=10; // 1000%
+let pgScale=1,pgTx=0,pgTy=0;
+let basePgW=0,basePgH=0,basePgLeft=0,basePgTop=0;
+
+function updateFsUI(){
+  const nativeFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const active=nativeFs||isAppFs;
+  document.body.classList.toggle('app-fs',active);
+  const ico=$('#fs-ico');
+  if(ico){
+    ico.innerHTML=active
+      ?'<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>'
+      :'<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+  }
+  const drBtn=$('#dr-fs-btn');
+  if(drBtn)drBtn.textContent=active?'⛶ إنهاء ملء الشاشة':'⛶ ملء الشاشة الكامل';
+  setTimeout(()=>{captureBaseRect();if($('#view').style.display==='block'&&typeof cvInit==='function')cvInit()},120);
+}
+
+function toggleFullscreen(){
+  const el=document.documentElement;
+  const nativeFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  if(nativeFs||isAppFs){
+    isAppFs=false;
+    if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+    else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    updateFsUI();
+  }else{
+    isAppFs=true;
+    if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    updateFsUI();
+  }
+}
+document.addEventListener('fullscreenchange',updateFsUI);
+document.addEventListener('webkitfullscreenchange',updateFsUI);
+
+function captureBaseRect(){
+  const pg=$('#pg');
+  if(!pg)return;
+  const prevT=pg.style.transform;
+  pg.style.transform='none';
+  const r=pg.getBoundingClientRect();
+  basePgW=r.width;
+  basePgH=r.height;
+  basePgLeft=r.left+window.scrollX;
+  basePgTop=r.top+window.scrollY;
+  pg.style.transform=prevT;
+}
+
+function updatePgTransform(){
+  const pg=$('#pg');
+  if(!pg)return;
+  if(pgScale<=1.001){
+    pgScale=1;pgTx=0;pgTy=0;
+    pg.style.transform='';
+    $('#zoom-badge').classList.remove('show');
+  }else{
+    pg.style.transform=`translate(${pgTx}px, ${pgTy}px) scale(${pgScale})`;
+    $('#zoom-txt').textContent=Math.round(pgScale*100)+'%';
+    $('#zoom-badge').classList.add('show');
+  }
+}
+
+function resetZoom(){
+  pgScale=1;pgTx=0;pgTy=0;
+  updatePgTransform();
+  if(document.body.style.zoom)document.body.style.zoom='1';
+}
+
+/* دعم التكبير بالقرص (Pinch-to-Zoom) حتى 1000% في كامل التطبيق وعجلة الفأرة مع Ctrl */
+(()=>{
+  let gPointers=new Map();
+  let startDist=0,startScale=1,startMidX=0,startMidY=0,startTx=0,startTy=0;
+
+  const getDist=(p1,p2)=>Math.hypot(p1.x-p2.x,p1.y-p2.y);
+
+  document.addEventListener('pointerdown',e=>{
+    if($('#view').style.display!=='block')return;
+    gPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(gPointers.size===2){
+      if(!basePgW)captureBaseRect();
+      const pts=[...gPointers.values()];
+      startDist=getDist(pts[0],pts[1]);
+      startScale=pgScale;
+      startMidX=(pts[0].x+pts[1].x)/2;
+      startMidY=(pts[0].y+pts[1].y)/2;
+      startTx=pgTx;
+      startTy=pgTy;
+    }
+  },{passive:true});
+
+  document.addEventListener('pointermove',e=>{
+    if(!gPointers.has(e.pointerId))return;
+    gPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(gPointers.size===2 && startDist>10){
+      const pts=[...gPointers.values()];
+      const dist=getDist(pts[0],pts[1]);
+      const midX=(pts[0].x+pts[1].x)/2;
+      const midY=(pts[0].y+pts[1].y)/2;
+      const newScale=Math.max(1,Math.min(MAX_ZOOM,startScale*(dist/startDist)));
+
+      // تثبيت نقطة المركز تحت الإصبعين أثناء التكبير حتى ١٠٠٠٪ بسلاسة تامة
+      const docMidX=startMidX+window.scrollX;
+      const docMidY=startMidY+window.scrollY;
+      const localX=(docMidX-(basePgLeft+startTx))/startScale;
+      const localY=(docMidY-(basePgTop+startTy))/startScale;
+
+      pgScale=newScale;
+      if(pgScale<=1.01){
+        pgScale=1;pgTx=0;pgTy=0;
+      }else{
+        pgTx=(midX+window.scrollX)-basePgLeft-localX*pgScale;
+        pgTy=(midY+window.scrollY)-basePgTop-localY*pgScale;
+      }
+      updatePgTransform();
+    }
+  },{passive:true});
+
+  const endPtr=e=>{gPointers.delete(e.pointerId);if(gPointers.size<2)startDist=0};
+  document.addEventListener('pointerup',endPtr,{passive:true});
+  document.addEventListener('pointercancel',endPtr,{passive:true});
+
+  // دعم التكبير بعجلة الفأرة / لوحة اللمس (Ctrl + Wheel) حتى 1000%
+  window.addEventListener('wheel',e=>{
+    if(!e.ctrlKey || $('#view').style.display!=='block')return;
+    e.preventDefault();
+    if(!basePgW)captureBaseRect();
+    const factor=e.deltaY<0?1.15:0.87;
+    const newScale=Math.max(1,Math.min(MAX_ZOOM,pgScale*factor));
+    const docX=e.clientX+window.scrollX;
+    const docY=e.clientY+window.scrollY;
+    const localX=(docX-(basePgLeft+pgTx))/pgScale;
+    const localY=(docY-(basePgTop+pgTy))/pgScale;
+    pgScale=newScale;
+    if(pgScale<=1.01){pgScale=1;pgTx=0;pgTy=0}
+    else{
+      pgTx=docX-basePgLeft-localX*pgScale;
+      pgTy=docY-basePgTop-localY*pgScale;
+    }
+    updatePgTransform();
+  },{passive:false});
+})();
+
 const QS=['ابدئي بخطوة صغيرة اليوم، فالأحلام الكبيرة تُبنى بالتكرار.','التعب مؤقت، والإنجاز يبقى.','لا تقارني بدايتك بنهاية غيرك.','كل يوم دراسة هو لبنة في طريق حلمك.','اللي بيصبر ويجتهد، الله ما بيضيّع تعبه.','انهضي حتى لو متعبة، فالطريق ما بينتظر.','ثقي بنفسك، أنتِ أقدر مما تظنين.','النجاح مجموعة جهود صغيرة تتكرر كل يوم.','لا تؤجلي اليوم ما يقرّبك من حلمك.','الانضباط أقوى من الحماس العابر.','كل صعوبة اليوم هي قصة فخر غداً.','الطريق للطب طويل، لكنه يبدأ بصفحة واحدة تذاكرينها الآن.','لا تستهيني بالدقائق، فهي بتصنع الساعات والسنين.','اجعلي دعاءك رفيق جهدك، وتوكلي على الله.','الفشل مجرد درس، مش نهاية الطريق.','أنتِ بتبني نسخة أقوى منك كل يوم.','ركّزي على التقدم، مش على الكمال.','من جدّ وجد، ومن زرع حصد.','خلّي هدفك أكبر من خوفك.','كل صفحة بتقرئيها بتقرّبك خطوة من حلمك.','اليوم الصعب بيصنع شخصاً أقوى.','لا تنتظري الوقت المثالي، ابدئي بما معك.','الصبر مفتاح الفرج، والاجتهاد باب النجاح.','عاداتك اليوم هي مستقبلك غداً.','قولي لنفسك: أنا قادرة، وكرّريها حتى تصدّقيها.','استمري، فالنتائج الجميلة بتحتاج وقت.','الحلم بدون عمل أمنية، والعمل بدون حلم تعب.','ارتاحي إذا تعبتِ، لكن لا تستسلمي.','كل إنجاز صغير يستحق أن تفرحي فيه.','تذكّري لماذا بدأتِ، وكمّلي.','يقين بالله، وثقة بالنفس، وجهد مستمر.'];
 const qd=d=>QS[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%QS.length];
 
@@ -680,6 +868,7 @@ function home(){
   $('#view').style.display='none';
   $('#pk-dock').classList.remove('show');
   $('#pk-mini').classList.remove('show');
+  $('#zoom-badge').classList.remove('show');
   closePops();
   $('#home').style.display='block';
   $('#home').innerHTML=`<h1 class="k">يقين</h1><div class="d">${fmt(new Date())}</div><div class="or">✦ ✿ ✦</div><div class="q">«${qd(new Date())}»</div><div class="grid">${ORDER.map(k=>{const p=P[k];return `<button class="card" onclick="go('${k}')"><i style="background:${th().acc||p.c}">${p.i}</i><b>${p.t}</b><small>${p.s}</small></button>`}).join('')}</div>`;
@@ -694,8 +883,9 @@ function go(k){
   pg.classList.remove('pen-active');
   pg.style.setProperty('--c',th().acc||p.c);
   pg.style.transform='';pgScale=1;pgTx=0;pgTy=0;
+  $('#zoom-badge').classList.remove('show');
   const dateNav=p.d?`<div class="nav"><button class="pill" onclick="mv(-1)">›</button><button class="pill" onclick="day=new Date();go(cur)">اليوم</button><button class="pill" onclick="mv(1)">‹</button></div>`:'';
-  pg.innerHTML=`<div class="hd"><div class="ic">${p.i}</div><div><h2 class="k">${p.t}</h2><small>${p.d?fmt(day):p.s}</small></div><div class="sp"></div>${dateNav}<button class="pill" id="pen-toggle-btn" onclick="toggleDraw()">✍ تفعيل القلم</button><button class="pill" onclick="home()">⌂ الرئيسية</button></div><hr>${p.h()}<div class="hint">فعّلي ✍ للكتابة بالقلم · اقرصي بإصبعين للتكبير والتحريك</div>`;
+  pg.innerHTML=`<div class="hd"><div class="ic">${p.i}</div><div><h2 class="k">${p.t}</h2><small>${p.d?fmt(day):p.s}</small></div><div class="sp"></div>${dateNav}<button class="pill" id="pen-toggle-btn" onclick="toggleDraw()">✍ تفعيل القلم</button><button class="pill" onclick="home()">⌂ الرئيسية</button></div><hr>${p.h()}<div class="hint">فعّلي ✍ للكتابة بالقلم · اقرصي بإصبعين للتكبير حتى ١٠٠٠٪ والتحريك</div>`;
   const key=k+(p.d?'_'+dk(day):'');pg.dataset.key=key;
   pg.querySelectorAll('input:not([type]),input.t,input.c,input.s,textarea').forEach((el,i)=>{
     const id='f_'+key+'_'+i,ck=el.type=='checkbox';
@@ -704,7 +894,7 @@ function go(k){
   });
   updateDockUI();
   window.scrollTo(0,0);
-  requestAnimationFrame(()=>setTimeout(cvInit,80));
+  requestAnimationFrame(()=>setTimeout(()=>{captureBaseRect();cvInit()},80));
 }
 function mv(n){day=new Date(day.getTime()+n*864e5);go(cur)}
 
@@ -728,7 +918,7 @@ function toggleDraw(){
 }
 
 /* =========================================================
-   أشكال الأقلام المطابقة للصور تماماً (PencilKit 8 Tools)
+   أشكال الأقلام (PencilKit 8 Tools)
    ========================================================= */
 const TOOL_NAMES={
   pencil:'قلم الرصاص',
@@ -742,7 +932,6 @@ const TOOL_NAMES={
 };
 
 function toolSVG(type,c){
-  // 1. قلم الرصاص (مطابق للصورة الأولى والثانية)
   if(type=='pencil')return `<svg viewBox="0 0 42 92">
     <defs><linearGradient id="g-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c2e34"/><stop offset="45%" stop-color="#1d1e22"/><stop offset="100%" stop-color="#141518"/></linearGradient></defs>
     <polygon points="21,2 11,26 31,26" fill="#3a3c42"/>
@@ -751,7 +940,6 @@ function toolSVG(type,c){
     <rect x="11" y="31.5" width="20" height="60.5" rx="1.5" fill="url(#g-body)"/>
   </svg>`;
 
-  // 2. القلم الدقيق (مطابق للصورة الثانية - القلم الثاني)
   if(type=='fineliner')return `<svg viewBox="0 0 42 92">
     <rect x="19.8" y="4" width="2.4" height="11" rx="1" fill="#e5e7eb"/>
     <rect x="16.5" y="15" width="9" height="8" fill="#4b5563"/>
@@ -761,7 +949,6 @@ function toolSVG(type,c){
     <rect x="11" y="56" width="20" height="36" fill="#18191d"/>
   </svg>`;
 
-  // 3. الهايلايت (مطابق للصورة الثانية - القلم الثالث)
   if(type=='hl')return `<svg viewBox="0 0 42 92">
     <polygon points="15,12 27,8 27,21 15,21" fill="${c}"/>
     <rect x="14" y="21" width="14" height="7" fill="#4b4e57"/>
@@ -770,14 +957,12 @@ function toolSVG(type,c){
     <rect x="11" y="56.5" width="20" height="35.5" fill="#191a1e"/>
   </svg>`;
 
-  // 4. الممحاة (مطابق للصورة الثانية - القلم الرابع)
   if(type=='er')return `<svg viewBox="0 0 42 92">
     <rect x="11.5" y="13" width="19" height="13" rx="5" fill="#f39c9c"/>
     <rect x="11.5" y="23" width="19" height="5.5" fill="#7c8089"/>
     <rect x="11.5" y="28.5" width="19" height="63.5" fill="#1d1e22"/>
   </svg>`;
 
-  // 5. قلم الشمع Crayon (مطابق للصورة الثالثة - القلم الأول)
   if(type=='crayon')return `<svg viewBox="0 0 42 92">
     <polygon points="17.5,8 24.5,8 28.5,25 13.5,25" fill="${c}"/>
     <rect x="12" y="25" width="18" height="6" fill="${c}" opacity="0.85"/>
@@ -786,7 +971,6 @@ function toolSVG(type,c){
     <rect x="11" y="56.5" width="20" height="35.5" fill="#18191d"/>
   </svg>`;
 
-  // 6. قلم الحبر السائل Fountain Pen (مطابق للصورة الثالثة - القلم الثاني)
   if(type=='fountain')return `<svg viewBox="0 0 42 92">
     <path d="M21 5 L14 22 L16.5 28 L25.5 28 L28 22 Z" fill="#d8dce3"/>
     <line x1="21" y1="5" x2="21" y2="19" stroke="#222" stroke-width="1.5"/>
@@ -797,7 +981,6 @@ function toolSVG(type,c){
     <rect x="11" y="56.5" width="20" height="35.5" fill="#18191d"/>
   </svg>`;
 
-  // 7. قلم الخط المشطوف Chisel Marker (مطابق للصورة الثالثة - القلم الثالث)
   if(type=='chisel')return `<svg viewBox="0 0 42 92">
     <polygon points="16.5,10 25.5,6 25.5,20 16.5,20" fill="${c}"/>
     <rect x="14.5" y="20" width="13" height="11" fill="#7a5c43"/>
@@ -806,7 +989,6 @@ function toolSVG(type,c){
     <rect x="11" y="56.5" width="20" height="35.5" fill="#18191d"/>
   </svg>`;
 
-  // 8. قلم الفرشاة Watercolor Brush (مطابق للصورة الثالثة - القلم الرابع)
   if(type=='brush')return `<svg viewBox="0 0 42 92">
     <path d="M21 5 Q15.5 16 17 24 L25 24 Q26.5 16 21 5 Z" fill="${c}"/>
     <rect x="14.5" y="24" width="13" height="8" fill="#2b2d33"/>
@@ -1017,7 +1199,7 @@ function saveSwatch(){
    ========================================================= */
 let strokes=[],base=null,cs=null,penSeen=false,ptrs=new Map(),SC=2,DK='',tm=0;
 let cv,cx,cvLive,cxLive;
-let pgScale=1,pgTx=0,pgTy=0,pinchStartDist=0,pinchStartScale=1,panStartX=0,panStartY=0,panOrigTx=0,panOrigTy=0;
+let pinchStartDist=0,pinchStartScale=1,panStartX=0,panStartY=0,panOrigTx=0,panOrigTy=0,pinchLocalX=0,pinchLocalY=0;
 
 function applyStrokeStyle(ctx,s,pressure){
   ctx.save();
@@ -1124,12 +1306,6 @@ function persist(){
   tm=setTimeout(()=>{S['d_'+DK]={s:strokes,b:base};save()},300);
 }
 
-function updatePgTransform(){
-  const pg=$('#pg');
-  if(!pg)return;
-  pg.style.transform=`translate(${pgTx}px, ${pgTy}px) scale(${pgScale})`;
-}
-
 function cvInit(){
   const pg=$('#pg');if(!pg)return;
   DK=pg.dataset.key;
@@ -1166,7 +1342,7 @@ function cvInit(){
     const now=performance.now();
     const dt=Math.max(1,now-lastT);
     const dist=Math.hypot(x-lastX,y-lastY);
-    if(cs.p.length && dist<0.0004)return false;
+    if(cs.p.length && dist<0.0002)return false;
 
     let p=1;
     if(e.pointerType==='pen' && e.pressure>0){
@@ -1176,7 +1352,7 @@ function cvInit(){
       p=Math.max(0.68, Math.min(1.18, 1.12 - speed*18));
     }
     lastT=now;lastX=x;lastY=y;
-    cs.p.push([+x.toFixed(4),+y.toFixed(4),+p.toFixed(2)]);
+    cs.p.push([+x.toFixed(5),+y.toFixed(5),+p.toFixed(2)]);
     return true;
   };
 
@@ -1188,6 +1364,7 @@ function cvInit(){
 
     if(ptrs.size===2 || subTool==='pan'){
       if(cs){cs=null;cxLive.clearRect(0,0,cvLive.width,cvLive.height)}
+      if(!basePgW)captureBaseRect();
       if(ptrs.size===2){
         const pts=[...ptrs.values()];
         pinchStartDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
@@ -1195,6 +1372,8 @@ function cvInit(){
         panStartX=(pts[0].x+pts[1].x)/2;
         panStartY=(pts[0].y+pts[1].y)/2;
         panOrigTx=pgTx;panOrigTy=pgTy;
+        pinchLocalX=((panStartX+window.scrollX)-(basePgLeft+panOrigTx))/pinchStartScale;
+        pinchLocalY=((panStartY+window.scrollY)-(basePgTop+panOrigTy))/pinchStartScale;
       }else{
         panStartX=e.clientX;panStartY=e.clientY;
         panOrigTx=pgTx;panOrigTy=pgTy;
@@ -1235,9 +1414,12 @@ function cvInit(){
       const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
       const midX=(pts[0].x+pts[1].x)/2,midY=(pts[0].y+pts[1].y)/2;
       if(pinchStartDist>10){
-        pgScale=Math.max(1,Math.min(3.5,pinchStartScale*(dist/pinchStartDist)));
-        if(pgScale===1){pgTx=0;pgTy=0}
-        else{pgTx=panOrigTx+(midX-panStartX);pgTy=panOrigTy+(midY-panStartY)}
+        pgScale=Math.max(1,Math.min(MAX_ZOOM,pinchStartScale*(dist/pinchStartDist)));
+        if(pgScale<=1.01){pgScale=1;pgTx=0;pgTy=0}
+        else{
+          pgTx=(midX+window.scrollX)-basePgLeft-pinchLocalX*pgScale;
+          pgTy=(midY+window.scrollY)-basePgTop-pinchLocalY*pgScale;
+        }
         updatePgTransform();
       }
       e.preventDefault();
